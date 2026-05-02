@@ -1,0 +1,857 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TasVibe — Distro Tas Pria</title>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow+Condensed:wght@400;600;700&family=Barlow:wght@400;500&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --black: #0a0a0a;
+      --black2: #111;
+      --black3: #181818;
+      --gray: #2a2a2a;
+      --gray2: #3a3a3a;
+      --lime: #c8ff00;
+      --lime2: #d9ff33;
+      --red: #ff2d2d;
+      --white: #f0f0f0;
+      --muted: #888;
+      --border: #2a2a2a;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Barlow', sans-serif;
+      background: var(--black);
+      color: var(--white);
+      cursor: none;
+    }
+
+    /* Custom cursor */
+    .cursor {
+      width: 14px; height: 14px;
+      background: var(--lime);
+      border-radius: 50%;
+      position: fixed;
+      top: 0; left: 0;
+      pointer-events: none;
+      z-index: 9999;
+      transition: transform .15s ease;
+      mix-blend-mode: difference;
+    }
+
+    /* ====== NAVBAR ====== */
+    nav {
+      position: sticky; top: 0; z-index: 100;
+      background: rgba(10,10,10,0.95);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+      display: flex; align-items: center;
+      justify-content: space-between;
+      padding: 0 48px; height: 60px;
+    }
+
+    .nav-logo {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 28px;
+      letter-spacing: 4px;
+      color: var(--white);
+      text-decoration: none;
+      display: flex; align-items: center; gap: 10px;
+    }
+
+    .nav-logo .logo-dot {
+      width: 8px; height: 8px;
+      background: var(--lime);
+      border-radius: 50%;
+      display: inline-block;
+    }
+
+    .nav-links { display: flex; gap: 32px; list-style: none; }
+    .nav-links a {
+      color: var(--muted);
+      text-decoration: none;
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 14px;
+      font-weight: 600;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      transition: color .2s;
+    }
+    .nav-links a:hover { color: var(--lime); }
+
+    /* ====== HERO ====== */
+    #hero {
+      min-height: 95vh;
+      display: flex; flex-direction: column;
+      align-items: center; justify-content: center;
+      text-align: center;
+      position: relative; overflow: hidden;
+      background: var(--black);
+    }
+
+    /* Grid texture */
+    #hero::before {
+      content: '';
+      position: absolute; inset: 0;
+      background-image:
+        linear-gradient(rgba(200,255,0,0.04) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(200,255,0,0.04) 1px, transparent 1px);
+      background-size: 60px 60px;
+      pointer-events: none;
+    }
+
+    /* Glow orb */
+    #hero::after {
+      content: '';
+      position: absolute;
+      width: 600px; height: 600px;
+      background: radial-gradient(circle, rgba(200,255,0,0.08) 0%, transparent 70%);
+      top: 50%; left: 50%;
+      transform: translate(-50%, -50%);
+      pointer-events: none;
+    }
+
+    .hero-badge-wrap {
+      width: 120px; height: 120px;
+      border: 2px solid var(--lime);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 48px;
+      margin-bottom: 32px;
+      position: relative; z-index: 1;
+      animation: rotateBorder 6s linear infinite;
+      background: #0f0f0f;
+      clip-path: polygon(50% 0%, 95% 25%, 95% 75%, 50% 100%, 5% 75%, 5% 25%);
+    }
+
+    @keyframes rotateBorder {
+      0%,100% { box-shadow: 0 0 20px rgba(200,255,0,0.3); }
+      50% { box-shadow: 0 0 50px rgba(200,255,0,0.6); }
+    }
+
+    .hero-eyebrow {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 5px;
+      color: var(--lime);
+      text-transform: uppercase;
+      margin-bottom: 16px;
+      position: relative; z-index: 1;
+    }
+
+    #hero h1 {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(72px, 12vw, 140px);
+      line-height: .95;
+      letter-spacing: 6px;
+      color: var(--white);
+      position: relative; z-index: 1;
+      margin-bottom: 8px;
+    }
+
+    #hero h1 em {
+      font-style: normal;
+      color: var(--lime);
+      -webkit-text-stroke: 0px;
+    }
+
+    .hero-sub {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 18px;
+      color: var(--muted);
+      letter-spacing: 2px;
+      margin-bottom: 32px;
+      position: relative; z-index: 1;
+    }
+
+    .badge-pill {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: rgba(255,45,45,0.15);
+      border: 1px solid rgba(255,45,45,0.4);
+      color: var(--red);
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 13px; font-weight: 700;
+      letter-spacing: 2px; text-transform: uppercase;
+      padding: 6px 18px; border-radius: 2px;
+      margin-bottom: 36px;
+      position: relative; z-index: 1;
+    }
+
+    .hero-btns { display: flex; gap: 16px; position: relative; z-index: 1; }
+
+    .btn-primary {
+      background: var(--lime);
+      color: var(--black);
+      border: none;
+      padding: 14px 36px;
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 18px;
+      letter-spacing: 3px;
+      cursor: pointer;
+      transition: background .2s, transform .15s;
+      clip-path: polygon(6px 0%, 100% 0%, calc(100% - 6px) 100%, 0% 100%);
+    }
+    .btn-primary:hover { background: var(--lime2); transform: translateY(-2px); }
+
+    .btn-outline {
+      background: transparent;
+      color: var(--white);
+      border: 1px solid var(--gray2);
+      padding: 14px 36px;
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 18px;
+      letter-spacing: 3px;
+      cursor: pointer;
+      transition: border-color .2s, color .2s;
+      clip-path: polygon(6px 0%, 100% 0%, calc(100% - 6px) 100%, 0% 100%);
+    }
+    .btn-outline:hover { border-color: var(--lime); color: var(--lime); }
+
+    /* ====== PRODUK ====== */
+    #menu { background: #111; padding: 80px 48px; }
+
+    .sec-header { text-align: center; margin-bottom: 56px; }
+
+    .sec-label {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 12px; font-weight: 700;
+      letter-spacing: 6px; text-transform: uppercase;
+      color: var(--lime); margin-bottom: 10px;
+    }
+
+    .sec-title {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(40px, 6vw, 64px);
+      letter-spacing: 4px;
+      color: var(--white);
+      line-height: 1;
+    }
+
+    .sec-line {
+      width: 48px; height: 3px;
+      background: var(--red);
+      margin: 14px auto 0;
+    }
+
+    .menu-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 2px;
+      max-width: 1400px;
+      margin: 0 auto;
+    }
+
+    .menu-card {
+      background: var(--black3);
+      overflow: hidden;
+      position: relative;
+      transition: transform .3s;
+      border: 1px solid var(--border);
+    }
+    .menu-card:hover { transform: translateY(-4px); z-index: 2; border-color: var(--lime); }
+
+    .menu-card-img {
+      width: 100%; height: 220px;
+      object-fit: cover;
+      display: block;
+      filter: grayscale(20%);
+      transition: filter .3s, transform .4s;
+    }
+    .menu-card:hover .menu-card-img { filter: grayscale(0%); transform: scale(1.04); }
+
+    .menu-card-img-wrap { overflow: hidden; position: relative; }
+
+    .card-tag {
+      position: absolute; top: 12px; left: 12px;
+      background: var(--lime);
+      color: var(--black);
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 11px; font-weight: 700;
+      letter-spacing: 2px; text-transform: uppercase;
+      padding: 3px 10px;
+    }
+
+    .menu-card-body { padding: 20px 20px 22px; }
+
+    .menu-card h3 {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 22px;
+      letter-spacing: 2px;
+      color: var(--white);
+      margin-bottom: 8px;
+    }
+
+    .menu-card p {
+      color: var(--muted);
+      font-size: 13.5px;
+      line-height: 1.5;
+      margin-bottom: 16px;
+    }
+
+    .price-row { display: flex; align-items: center; justify-content: space-between; margin-bottom: 16px; }
+
+    .price {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--white);
+    }
+
+    .stock-dot {
+      width: 8px; height: 8px;
+      background: var(--lime);
+      border-radius: 50%;
+      box-shadow: 0 0 8px var(--lime);
+    }
+
+    .btn-pesan {
+      display: block; width: 100%;
+      background: var(--red);
+      color: #fff; border: none;
+      padding: 11px;
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 16px; letter-spacing: 3px;
+      cursor: pointer;
+      transition: background .2s;
+    }
+    .btn-pesan:hover { background: #ff4444; }
+
+    /* ====== PROFIL ====== */
+    #profil {
+      background: var(--black);
+      padding: 80px 48px;
+      text-align: center;
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .profil-avatar {
+      width: 100px; height: 100px;
+      border: 2px solid var(--lime);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 42px;
+      margin: 0 auto 20px;
+      background: var(--black3);
+      clip-path: polygon(50% 0%, 95% 25%, 95% 75%, 50% 100%, 5% 75%, 5% 25%);
+    }
+
+    .profil-name {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 38px;
+      letter-spacing: 4px;
+      color: var(--white);
+      margin-bottom: 6px;
+    }
+
+    .profil-role {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 13px; font-weight: 700;
+      letter-spacing: 4px; text-transform: uppercase;
+      color: var(--lime);
+      margin-bottom: 28px;
+    }
+
+    .profil-quote {
+      font-size: 15px;
+      color: #aaa;
+      max-width: 520px;
+      margin: 0 auto 32px;
+      border-left: 3px solid var(--red);
+      padding-left: 18px;
+      text-align: left;
+      line-height: 1.8;
+      font-style: italic;
+    }
+
+    .profil-info { display: flex; flex-direction: column; align-items: center; gap: 12px; }
+    .profil-info p {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 16px; letter-spacing: 1px;
+      color: var(--muted);
+    }
+    .profil-info p strong { color: var(--white); }
+
+    /* ====== LOKASI ====== */
+    #lokasi { background: #111; padding: 80px 48px; }
+
+    .lokasi-inner {
+      max-width: 1100px; margin: 0 auto;
+      display: grid; grid-template-columns: 1fr 1fr;
+      gap: 2px; align-items: stretch;
+    }
+
+    .lokasi-card {
+      background: var(--black3);
+      border: 1px solid var(--border);
+      padding: 40px;
+    }
+
+    .lokasi-sub {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 20px; letter-spacing: 3px;
+      color: var(--lime);
+      margin-bottom: 8px;
+      display: flex; align-items: center; gap: 10px;
+    }
+
+    .lokasi-card p {
+      color: var(--muted);
+      font-size: 14.5px;
+      line-height: 1.7;
+      margin-bottom: 28px;
+    }
+
+    .btn-wa {
+      display: inline-flex; align-items: center; gap: 10px;
+      background: #25d366; color: #fff; border: none;
+      padding: 13px 24px;
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 16px; letter-spacing: 3px;
+      cursor: pointer;
+      text-decoration: none;
+      transition: background .2s;
+      clip-path: polygon(6px 0%, 100% 0%, calc(100% - 6px) 100%, 0% 100%);
+    }
+    .btn-wa:hover { background: #1ebe5d; }
+
+    .map-frame {
+      border: 1px solid var(--border);
+      overflow: hidden; height: 100%; min-height: 320px;
+    }
+    .map-frame iframe { width: 100%; height: 100%; border: none; display: block; filter: grayscale(80%) contrast(1.1); }
+
+    /* ====== GALERI ====== */
+    #galeri { background: var(--black); padding: 80px 48px; }
+
+    .slider-wrap {
+      position: relative;
+      max-width: 1100px; margin: 0 auto;
+      overflow: hidden;
+      border: 1px solid var(--border);
+    }
+
+    .slides { display: flex; transition: transform .45s cubic-bezier(.77,0,.18,1); }
+
+    .slide { min-width: 100%; position: relative; }
+
+    .slide img {
+      width: 100%; height: 440px;
+      object-fit: cover; display: block;
+      filter: grayscale(30%) contrast(1.05);
+    }
+
+    .slide-caption {
+      position: absolute; bottom: 0; left: 0; right: 0;
+      background: linear-gradient(transparent, rgba(0,0,0,0.88));
+      padding: 48px 28px 24px;
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 16px; font-weight: 600; letter-spacing: 2px;
+      color: #fff;
+    }
+
+    .slider-btn {
+      position: absolute; top: 50%; transform: translateY(-50%);
+      background: var(--red); border: none;
+      color: #fff; width: 44px; height: 44px;
+      font-size: 18px; cursor: pointer; z-index: 10;
+      transition: background .2s;
+    }
+    .slider-btn:hover { background: #ff4444; }
+    .slider-btn.prev { left: 0; }
+    .slider-btn.next { right: 0; }
+
+    .slider-dots { display: flex; justify-content: center; gap: 8px; margin-top: 20px; }
+
+    .dot {
+      width: 32px; height: 3px;
+      background: var(--gray2); cursor: pointer;
+      transition: background .2s;
+    }
+    .dot.active { background: var(--lime); }
+
+    /* ====== PESAN ====== */
+    #pesan { background: #111; padding: 80px 48px; display: flex; justify-content: center; }
+
+    .pesan-card {
+      background: var(--black3);
+      border: 1px solid var(--border);
+      padding: 48px;
+      width: 100%; max-width: 680px;
+    }
+
+    .pesan-title {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 42px; letter-spacing: 4px;
+      color: var(--white); margin-bottom: 32px;
+      text-align: center;
+    }
+
+    .pesan-title em { font-style: normal; color: var(--lime); }
+
+    .form-group { margin-bottom: 22px; }
+
+    .form-label {
+      display: block;
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 12px; font-weight: 700;
+      letter-spacing: 3px; text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 8px;
+    }
+
+    .form-control {
+      width: 100%;
+      background: var(--black);
+      border: 1px solid var(--gray);
+      color: var(--white);
+      font-size: 15px;
+      padding: 13px 16px;
+      font-family: 'Barlow', sans-serif;
+      outline: none;
+      transition: border-color .2s;
+    }
+    .form-control:focus { border-color: var(--lime); }
+    textarea.form-control { resize: vertical; min-height: 90px; }
+    select.form-control option { background: #181818; }
+
+    .btn-send {
+      width: 100%;
+      background: #25d366; color: #fff; border: none;
+      padding: 16px;
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 20px; letter-spacing: 4px;
+      cursor: pointer;
+      display: flex; align-items: center; justify-content: center; gap: 10px;
+      transition: background .2s;
+      clip-path: polygon(8px 0%, 100% 0%, calc(100% - 8px) 100%, 0% 100%);
+    }
+    .btn-send:hover { background: #1ebe5d; }
+
+    .wa-note {
+      text-align: center; margin-top: 16px;
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 13px; letter-spacing: 1px;
+      color: var(--muted);
+    }
+    .wa-note span { color: #25d366; font-weight: 700; }
+
+    /* ====== FOOTER ====== */
+    footer {
+      background: var(--black);
+      border-top: 1px solid var(--border);
+      text-align: center;
+      padding: 28px;
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 13px; letter-spacing: 2px; text-transform: uppercase;
+      color: #444;
+    }
+    footer strong { color: var(--lime); }
+
+    /* ====== RESPONSIVE ====== */
+    @media (max-width: 900px) {
+      nav { padding: 0 20px; }
+      section, #menu, #profil, #lokasi, #galeri, #pesan { padding: 60px 20px; }
+      .menu-grid { grid-template-columns: 1fr 1fr; gap: 2px; }
+      .lokasi-inner { grid-template-columns: 1fr; }
+      .pesan-card { padding: 28px 20px; }
+    }
+    @media (max-width: 580px) {
+      .menu-grid { grid-template-columns: 1fr; }
+      .nav-links { display: none; }
+      #hero h1 { font-size: 64px; }
+    }
+  </style>
+</head>
+<body>
+
+<div class="cursor" id="cursor"></div>
+
+<!-- NAVBAR -->
+<nav>
+  <a class="nav-logo" href="#hero">
+    <span class="logo-dot"></span>TasVibe
+  </a>
+  <ul class="nav-links">
+    <li><a href="#menu">Produk</a></li>
+    <li><a href="#profil">Profil</a></li>
+    <li><a href="#lokasi">Lokasi</a></li>
+    <li><a href="#galeri">Galeri</a></li>
+    <li><a href="#pesan">Order</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-badge-wrap">🎒</div>
+  <div class="hero-eyebrow">// Distro Tas Pria — Est. 2024</div>
+  <h1>Tas<em>Vibe</em></h1>
+  <p class="hero-sub">CARRY THE ATTITUDE — Tas Pria Distro Edisi Terbatas</p>
+  <div class="badge-pill">🚚 FREE ONGKIR AREA BENGKALIS</div>
+  <div class="hero-btns">
+    <button class="btn-primary" onclick="document.getElementById('pesan').scrollIntoView({behavior:'smooth'})">Order Sekarang</button>
+    <button class="btn-outline" onclick="document.getElementById('menu').scrollIntoView({behavior:'smooth'})">Lihat Koleksi</button>
+  </div>
+</section>
+
+<!-- PRODUK -->
+<section id="menu">
+  <div class="sec-header">
+    <div class="sec-label">// Koleksi Terbaru</div>
+    <div class="sec-title">PRODUK KAMI</div>
+    <div class="sec-line"></div>
+  </div>
+  <div class="menu-grid">
+
+    <div class="menu-card">
+      <div class="menu-card-img-wrap">
+        <img class="menu-card-img" src="https://images.unsplash.com/photo-1553062407-98eeb64c6a62?w=500&q=80" alt="Tactical Backpack" />
+        <div class="card-tag">BEST SELLER</div>
+      </div>
+      <div class="menu-card-body">
+        <h3>TACTICAL BACKPACK</h3>
+        <p>Desain military-inspired, ruang luas, cocok untuk aktivitas outdoor & urban</p>
+        <div class="price-row">
+          <span class="price">Rp 185.000</span>
+          <span class="stock-dot"></span>
+        </div>
+        <button class="btn-pesan" onclick="selectProduct('Tactical Backpack — Rp 185.000')">ORDER</button>
+      </div>
+    </div>
+
+    <div class="menu-card">
+      <div class="menu-card-img-wrap">
+        <img class="menu-card-img" src="https://images.unsplash.com/photo-1622560480654-d96214fdc887?w=500&q=80" alt="Sling Bag Pria" />
+        <div class="card-tag">NEW DROP</div>
+      </div>
+      <div class="menu-card-body">
+        <h3>SLING BAG PRIA</h3>
+        <p>Compact & stylish, perfect buat daily carry — HP, dompet, semua masuk</p>
+        <div class="price-row">
+          <span class="price">Rp 95.000</span>
+          <span class="stock-dot"></span>
+        </div>
+        <button class="btn-pesan" onclick="selectProduct('Sling Bag Pria — Rp 95.000')">ORDER</button>
+      </div>
+    </div>
+
+    <div class="menu-card">
+      <div class="menu-card-img-wrap">
+        <img class="menu-card-img" src="https://images.unsplash.com/photo-1581605405669-fcdf81165afa?w=500&q=80" alt="Waist Bag" />
+        <div class="card-tag">LIMITED</div>
+      </div>
+      <div class="menu-card-body">
+        <h3>WAIST BAG</h3>
+        <p>Street vibes yang kuat, ringan dipakai ke mana aja, bahan premium tahan lama</p>
+        <div class="price-row">
+          <span class="price">Rp 75.000</span>
+          <span class="stock-dot"></span>
+        </div>
+        <button class="btn-pesan" onclick="selectProduct('Waist Bag — Rp 75.000')">ORDER</button>
+      </div>
+    </div>
+
+    <div class="menu-card">
+      <div class="menu-card-img-wrap">
+        <img class="menu-card-img" src="https://images.unsplash.com/photo-1547949003-9792a18a2601?w=500&q=80" alt="Laptop Bag" />
+        <div class="card-tag">PRO SERIES</div>
+      </div>
+      <div class="menu-card-body">
+        <h3>LAPTOP BAG 15"</h3>
+        <p>Proteksi laptop maksimal, tampilan profesional cocok buat kuliah & kerja</p>
+        <div class="price-row">
+          <span class="price">Rp 220.000</span>
+          <span class="stock-dot"></span>
+        </div>
+        <button class="btn-pesan" onclick="selectProduct('Laptop Bag 15\" — Rp 220.000')'">ORDER</button>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- PROFIL -->
+<section id="profil">
+  <div class="sec-label" style="margin-bottom:12px;">// Owner</div>
+  <div class="sec-title" style="font-family:'Bebas Neue',sans-serif;font-size:clamp(36px,5vw,56px);letter-spacing:4px;margin-bottom:12px;">PROFIL OWNER</div>
+  <div class="sec-line"></div>
+  <br/><br/>
+  <div class="profil-avatar">👨</div>
+  <div class="profil-name">Fauzan Azima</div>
+  <div class="profil-role">// Founder & Owner — TasVibe</div>
+  <blockquote class="profil-quote">
+    "TasVibe lahir dari passion terhadap streetwear pria yang fungsional. Setiap produk dipilih dengan cermat — bukan cuma soal gaya, tapi soal kualitas yang bisa diandalkan setiap hari."
+  </blockquote>
+  <div class="profil-info">
+    <p>📍 <strong>Alamat:</strong> Jl. Antara Ujung No. 55, Bengkalis, Riau</p>
+    <p>✉️ <strong>Email:</strong> TasVibe86.official@email.com</p>
+    <p>📱 <strong>No HP:</strong> 0851-9175-9733</p>
+  </div>
+</section>
+
+<!-- LOKASI -->
+<section id="lokasi">
+  <div class="sec-header">
+    <div class="sec-label">// Temukan Kami</div>
+    <div class="sec-title">LOKASI KAMI</div>
+    <div class="sec-line"></div>
+  </div>
+  <div class="lokasi-inner">
+    <div class="lokasi-card">
+      <div class="lokasi-sub">📍 Alamat</div>
+      <p>Jl. Antara Ujung No. 55<br/>Bengkalis, Riau, Indonesia</p>
+      <div class="lokasi-sub">⏱ Jam Buka</div>
+      <p>Senin – Sabtu: 09.00 – 21.00<br/>Minggu: 10.00 – 18.00</p>
+      <div class="lokasi-sub">📞 Kontak</div>
+      <p>0851-9175-9733</p>
+      <a class="btn-wa" href="https://wa.me/qr/26R4UK3XI3GHC1" target="_blank">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+        CHAT WHATSAPP
+      </a>
+    </div>
+    <div class="map-frame">
+      <iframe
+        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d15955.964624196787!2d102.09897!3d1.47862!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x31d3abae040e3f91%3A0x18e3c2ad90acbc9!2sBengkalis%2C%20Kabupaten%20Bengkalis%2C%20Riau!5e0!3m2!1sid!2sid!4v1683000000000!5m2!1sid!2sid"
+        allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade">
+      </iframe>
+    </div>
+  </div>
+</section>
+
+<!-- GALERI -->
+<section id="galeri">
+  <div class="sec-header">
+    <div class="sec-label">// Visual</div>
+    <div class="sec-title">GALERI PRODUK</div>
+    <div class="sec-line"></div>
+  </div>
+  <div class="slider-wrap">
+    <div class="slides" id="slides">
+      <div class="slide">
+        <img src="https://images.unsplash.com/photo-1553062407-98eeb64c6a62?w=1200&q=80" alt="Tactical Backpack" />
+        <div class="slide-caption">🎒 TACTICAL BACKPACK — Rp 185.000</div>
+      </div>
+      <div class="slide">
+        <img src="https://images.unsplash.com/photo-1622560480654-d96214fdc887?w=1200&q=80" alt="Sling Bag" />
+        <div class="slide-caption">👜 SLING BAG PRIA — Rp 95.000</div>
+      </div>
+      <div class="slide">
+        <img src="https://images.unsplash.com/photo-1581605405669-fcdf81165afa?w=1200&q=80" alt="Waist Bag" />
+        <div class="slide-caption">🔒 WAIST BAG — Rp 75.000</div>
+      </div>
+      <div class="slide">
+        <img src="https://images.unsplash.com/photo-1547949003-9792a18a2601?w=1200&q=80" alt="Laptop Bag" />
+        <div class="slide-caption">💼 LAPTOP BAG 15" — Rp 220.000</div>
+      </div>
+    </div>
+    <button class="slider-btn prev" onclick="changeSlide(-1)">&#8249;</button>
+    <button class="slider-btn next" onclick="changeSlide(1)">&#8250;</button>
+  </div>
+  <div class="slider-dots" id="dots">
+    <div class="dot active" onclick="goSlide(0)"></div>
+    <div class="dot" onclick="goSlide(1)"></div>
+    <div class="dot" onclick="goSlide(2)"></div>
+    <div class="dot" onclick="goSlide(3)"></div>
+  </div>
+</section>
+
+<!-- PESAN -->
+<section id="pesan">
+  <div class="pesan-card">
+    <div class="pesan-title">FORM <em>ORDER</em></div>
+
+    <div class="form-group">
+      <label class="form-label">👤 Nama Pemesan</label>
+      <input class="form-control" id="nama" type="text" placeholder="Nama lengkap kamu" />
+    </div>
+    <div class="form-group">
+      <label class="form-label">📍 Alamat Pengiriman</label>
+      <textarea class="form-control" id="alamat" placeholder="Alamat lengkap pengiriman"></textarea>
+    </div>
+    <div class="form-group">
+      <label class="form-label">🎒 Pilihan Produk</label>
+      <select class="form-control" id="produk">
+        <option>Tactical Backpack — Rp 185.000</option>
+        <option>Sling Bag Pria — Rp 95.000</option>
+        <option>Waist Bag — Rp 75.000</option>
+        <option>Laptop Bag 15" — Rp 220.000</option>
+      </select>
+    </div>
+    <div class="form-group">
+      <label class="form-label">🔢 Jumlah</label>
+      <input class="form-control" id="jumlah" type="number" value="1" min="1" />
+    </div>
+    <div class="form-group">
+      <label class="form-label">📝 Catatan (Warna / Ukuran / Lainnya)</label>
+      <textarea class="form-control" id="catatan" placeholder="Contoh: warna hitam, ukuran L..."></textarea>
+    </div>
+    <button class="btn-send" onclick="kirimPesanan()">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+      KIRIM ORDER VIA WHATSAPP
+    </button>
+    <p class="wa-note">Order langsung ke WhatsApp TasVibe: <span>0851-9175-9733</span></p>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  &copy; 2026 <strong>TasVibe</strong> — TasVibe. All rights reserved.
+</footer>
+
+<script>
+  // Custom cursor
+  const cursor = document.getElementById('cursor');
+  document.addEventListener('mousemove', e => {
+    cursor.style.left = e.clientX - 7 + 'px';
+    cursor.style.top = e.clientY - 7 + 'px';
+  });
+
+  // Slider
+  let current = 0;
+  const total = 4;
+
+  function updateSlider() {
+    document.getElementById('slides').style.transform = `translateX(-${current * 100}%)`;
+    document.querySelectorAll('.dot').forEach((d, i) => d.classList.toggle('active', i === current));
+  }
+
+  function changeSlide(dir) {
+    current = (current + dir + total) % total;
+    updateSlider();
+  }
+
+  function goSlide(i) { current = i; updateSlider(); }
+
+  setInterval(() => changeSlide(1), 4500);
+
+  // Select product
+  function selectProduct(name) {
+    const sel = document.getElementById('produk');
+    for (let i = 0; i < sel.options.length; i++) {
+      if (sel.options[i].text === name) { sel.selectedIndex = i; break; }
+    }
+    document.getElementById('pesan').scrollIntoView({ behavior: 'smooth' });
+  }
+
+  // Send order
+  function kirimPesanan() {
+    const nama = document.getElementById('nama').value.trim();
+    const alamat = document.getElementById('alamat').value.trim();
+    const produk = document.getElementById('produk').value;
+    const jumlah = document.getElementById('jumlah').value;
+    const catatan = document.getElementById('catatan').value.trim();
+
+    if (!nama || !alamat) {
+      alert('Mohon isi nama dan alamat pengiriman terlebih dahulu.');
+      return;
+    }
+
+    const msg = `Halo TasVibe! Saya mau order:\n\n👤 Nama: ${nama}\n📍 Alamat: ${alamat}\n🎒 Produk: ${produk}\n🔢 Jumlah: ${jumlah}\n📝 Catatan: ${catatan || '-'}`;
+    window.open(`https://wa.me/6281261300743?text=${encodeURIComponent(msg)}`, '_blank');
+  }
+</script>
+</body>
+</html>
